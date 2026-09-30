@@ -169,6 +169,7 @@
   // ---------- Carrito ----------
   var CART_KEY = 'roots_cart_v1';
   var CUSTOMER_KEY = 'roots_customer';
+  var RTN_KEY = 'roots_rtn';
   var memoryStore = {};       // respaldo si localStorage no está disponible
   var cartOpen = false;
   var lastFocus = null;
@@ -227,6 +228,8 @@
           '<label for="customer">Tu nombre o el de tu negocio</label>' +
           '<input id="customer" type="text" autocomplete="organization" placeholder="Ej: Restaurante El Sabor" maxlength="80">' +
           '<p class="field-error" id="customer-error" role="alert" hidden>Escribe tu nombre o el de tu negocio para enviar el pedido.</p>' +
+          '<label for="rtn">RTN (opcional)</label>' +
+          '<input id="rtn" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 08019005123456" maxlength="20">' +
           '<button class="btn send" id="cart-send" type="button">Enviar pedido por WhatsApp</button>' +
           '<p class="cart-note">Precios por unidad, ISV incluido. Root\'s confirmará tu pedido por WhatsApp.</p>' +
         '</div>' +
@@ -290,6 +293,8 @@
     updateCartUI();
     var c = $('#customer');
     if (!c.value) c.value = store('get', CUSTOMER_KEY) || '';
+    var r = $('#rtn');
+    if (!r.value) r.value = store('get', RTN_KEY) || '';
     $('#cart-close').focus();
   }
 
@@ -310,7 +315,9 @@
     var info = cartInfo();
     if (!info.lines.length) return;
     store('set', CUSTOMER_KEY, name);
-    var msg = RootsCart.buildMessage(info.lines, info.total, name);
+    var rtn = $('#rtn').value.trim();
+    store('set', RTN_KEY, rtn);
+    var msg = RootsCart.buildMessage(info.lines, info.total, name, rtn);
     window.open(RootsCart.whatsappUrl(SITE_CONFIG.whatsapp, msg), '_blank', 'noopener');
   }
 

@@ -55,13 +55,27 @@
     return n;
   }
 
-  function buildMessage(lines, total, customer) {
-    var out = ["Hola Root's, quiero hacer este pedido:", ''];
-    lines.forEach(function (l) {
-      out.push('• ' + l.qty + ' × ' + l.product.name + ' ' + l.product.presentation +
-        ' — ' + money(l.product.price) + ' c/u = ' + money(l.total));
-    });
-    out.push('', 'TOTAL: ' + money(total) + ' (precios con ISV incluido)', 'Cliente: ' + customer);
+  // Formato "PROPUESTA DE COTIZACIÓN" pedido por Root's: los productos de la categoría "sacos" van
+  // primero sin encabezado, el resto bajo "PRESENTACIÓN INDIVIDUAL"; cada ítem es nombre+presentación
+  // y cantidad entre paréntesis ("saco"/"sacos" o "und"), con el precio de la línea debajo. RTN es opcional.
+  function itemBlock(l) {
+    var isSaco = l.product.category === 'sacos';
+    var unit = isSaco ? (l.qty === 1 ? 'saco' : 'sacos') : 'und';
+    return [l.product.name + ' ' + l.product.presentation + ' (' + l.qty + ' ' + unit + ')', money(l.total)];
+  }
+
+  function buildMessage(lines, total, customer, rtn) {
+    var sacos = lines.filter(function (l) { return l.product.category === 'sacos'; });
+    var individual = lines.filter(function (l) { return l.product.category !== 'sacos'; });
+    var out = ['PROPUESTA DE COTIZACIÓN', ''];
+    sacos.forEach(function (l) { out.push.apply(out, itemBlock(l)); out.push(''); });
+    if (individual.length) {
+      out.push('PRESENTACIÓN INDIVIDUAL', '');
+      individual.forEach(function (l) { out.push.apply(out, itemBlock(l)); out.push(''); });
+    }
+    out.push('TOTAL: ' + money(total), '');
+    out.push('Nombre: ' + customer);
+    if (rtn && String(rtn).trim()) out.push('Rtn: ' + String(rtn).trim());
     return out.join('\n');
   }
 

@@ -115,16 +115,33 @@ Así el cálculo del dinero y el mensaje se prueban sin navegador.
 - Importe por línea = cantidad × precio, redondeado a centavos por línea; total = suma de líneas.
 - Envío: `https://wa.me/50431910999?text=<mensaje codificado>`; se abre en pestaña nueva.
 
-Formato del mensaje (monospace no garantizado, texto plano):
+> **Actualización (2026-09-30, a pedido de Root's):** el formato del mensaje cambió al de "PROPUESTA DE
+> COTIZACIÓN" que sigue. Se agregó un campo RTN opcional junto al nombre; se quitó la nota de ISV y el
+> saludo. El texto de abajo queda obsoleto salvo lo dicho aquí.
+
+Formato del mensaje (monospace no garantizado, texto plano). Los productos de la categoría `sacos` van
+primero sin encabezado, con la cantidad como "(N saco)"/"(N sacos)"; el resto va bajo "PRESENTACIÓN
+INDIVIDUAL" con "(N und)". Dentro de cada bloque, los productos van en orden de código (no en el orden en
+que se agregaron al carrito). El nombre es obligatorio; el RTN es opcional y su línea se omite si está vacío.
 
 ```
-Hola Root's, quiero hacer este pedido:
+PROPUESTA DE COTIZACIÓN
 
-• 2 × Achiote molido 1 lb — L 75.00 c/u = L 150.00
-• 1 × Consomé de pollo 1 lb — L 30.00 c/u = L 30.00
+Achiote molido 25 lb (1 saco)
+L 1,500.00
 
-TOTAL: L 180.00 (precios con ISV incluido)
-Cliente: Nombre o negocio
+Consomé de pollo 25 lb (1 saco)
+L 500.00
+
+PRESENTACIÓN INDIVIDUAL
+
+Ajo en polvo 454 g (5 und)
+L 405.00
+
+TOTAL: L 2,405.00
+
+Nombre: Burger King S de RL
+Rtn: 90282005167857
 ```
 
 Los precios del mensaje son informativos: Root's confirma el pedido por WhatsApp, por lo que no hay
