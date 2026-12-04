@@ -1,13 +1,17 @@
 const { put } = require('@vercel/blob');
-const { verifyPassword } = require('../lib/auth.js');
+const { verifyPassword, verifyUsername } = require('../lib/auth.js');
 const { validateMenu } = require('../lib/menu.js');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
-  if (!body || typeof body.password !== 'string') return res.status(400).json({ error: 'Solicitud inválida' });
-  if (!verifyPassword(body.password, process.env.ADMIN_PASSWORD_HASH)) return res.status(401).json({ error: 'Contraseña incorrecta' });
+  if (!body || typeof body.username !== 'string' || typeof body.password !== 'string') {
+    return res.status(400).json({ error: 'Solicitud inválida' });
+  }
+  const userOk = verifyUsername(body.username, process.env.ADMIN_USERNAME);
+  const passOk = verifyPassword(body.password, process.env.ADMIN_PASSWORD_HASH);
+  if (!userOk || !passOk) return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
   const check = validateMenu(body);
   if (!check.ok) return res.status(400).json({ error: check.error });
   try {

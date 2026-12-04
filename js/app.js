@@ -366,7 +366,10 @@
   // ---------- Inicio ----------
   renderHeader(); renderCats(); renderFooter(); buildCartShell(); bind(); bindCart(); observeReveals();
   loadCatalog().then(function (list) {
-    state.products = list.slice().sort(function (a, b) { return a.code - b.code; });
+    // Los productos archivados desde el panel admin no se muestran en el catálogo ni pueden quedar
+    // en un carrito guardado: al no estar en state.products, sanitizeCart los descarta como si no
+    // existieran (igual que ya hace con códigos desconocidos).
+    state.products = list.filter(function (p) { return !p.archived; }).sort(function (a, b) { return a.code - b.code; });
     loadCart();
     renderGrid();
     updateCartUI();

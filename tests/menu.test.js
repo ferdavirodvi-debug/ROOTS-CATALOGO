@@ -5,7 +5,7 @@ const { validateMenu, VALID_CODES } = require('../lib/menu.js');
 const cat = c => (c <= 31 ? 'condimentos' : c <= 42 ? 'salsas' : c <= 53 ? 'sacos' : 'conservas');
 const good = () => ({ products: VALID_CODES.map(code => ({
   code, name: 'Producto ' + code, presentation: '1 lb', category: cat(code),
-  price: 10.5, soldOut: false, image: `img/${code}.webp` })) });
+  price: 10.5, soldOut: false, archived: false, image: `img/${code}.webp` })) });
 
 test('los códigos válidos son 1..56 sin el 10 (55 productos)', () => {
   assert.strictEqual(VALID_CODES.length, 55);
@@ -53,4 +53,10 @@ test('rechaza nombre vacío o largo, categoría e imagen inválidas, soldOut no 
   m = good(); m.products[0].image = 'http://malo.com/x.js'; assert.strictEqual(validateMenu(m).ok, false);
   m = good(); m.products[0].soldOut = 'no'; assert.strictEqual(validateMenu(m).ok, false);
   m = good(); m.products[0].presentation = 'x'.repeat(31); assert.strictEqual(validateMenu(m).ok, false);
+});
+
+test('archived: requerido y booleano; true pasa igual que false', () => {
+  let m = good(); delete m.products[0].archived; assert.strictEqual(validateMenu(m).ok, false);
+  m = good(); m.products[0].archived = 'si'; assert.strictEqual(validateMenu(m).ok, false);
+  m = good(); m.products[3].archived = true; assert.deepStrictEqual(validateMenu(m), { ok: true });
 });

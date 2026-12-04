@@ -276,13 +276,16 @@ body.admin { background: var(--green-soft); }
 .admin-note { max-width: 1100px; margin: 16px auto 0; padding: 14px 18px; border-radius: 16px; background: #FDE7E5; color: #8A1C15; font-weight: 700; }
 .admin-list { max-width: 1100px; margin: 12px auto 0; padding: 0 12px 110px; display: grid; gap: 10px; }
 .arow {
-  display: grid; grid-template-columns: 56px 1fr 132px; grid-template-areas: "img name name" "img price sold";
+  display: grid; grid-template-columns: 56px 1fr 150px; grid-template-areas: "img name name" "img price flags";
   gap: 8px 12px; align-items: end; padding: 12px; background: #fff; border-radius: 18px; border: 2px solid transparent;
 }
+.arow.archived { opacity: .55; border-color: var(--line); }
 .arow img { grid-area: img; width: 56px; height: 56px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); align-self: start; }
 .aname { grid-area: name; } .aprice { grid-area: price; }
-.asold { grid-area: sold; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; color: var(--gray); cursor: pointer; }
-.asold input { width: 26px; height: 26px; accent-color: #B3261E; }
+.aflags { grid-area: flags; display: grid; gap: 4px; align-self: end; }
+.asold, .aarchived { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; color: var(--gray); cursor: pointer; }
+.asold input { width: 24px; height: 24px; accent-color: #B3261E; }
+.aarchived input { width: 24px; height: 24px; accent-color: var(--brown); }
 .afield { display: grid; gap: 2px; min-width: 0; }
 .afield label { font-size: .85rem; font-weight: 700; color: var(--gray); }
 .afield input {
@@ -291,9 +294,31 @@ body.admin { background: var(--green-soft); }
 .afield input:focus { border-color: var(--green); outline: none; }
 .afield input.bad { border-color: #B3261E; background: #FDE7E5; }
 @media (min-width: 800px) {
-  .arow { grid-template-columns: 56px 3fr 1fr auto; grid-template-areas: "img name price sold"; align-items: end; }
+  .arow { grid-template-columns: 56px 3fr 1fr auto; grid-template-areas: "img name price flags"; align-items: end; }
   .arow img { align-self: center; }
 }
+
+/* Botón contorneado, para acciones secundarias como "Cancelar" junto a un .btn normal */
+.btn.outline { background: #fff; color: var(--green); border: 2px solid var(--green); }
+.btn.outline:hover:not(:disabled) { background: var(--green-soft); }
+
+/* Ventana de confirmación: lista exactamente qué va a cambiar antes de guardar de verdad. */
+.confirm-modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; }
+.confirm-backdrop { position: absolute; inset: 0; background: rgba(30, 20, 10, .55); }
+.confirm-panel {
+  position: relative; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  width: min(560px, 100%); max-height: 85vh; overflow-y: auto; padding: 24px;
+}
+.confirm-panel h2 { color: var(--green); font-weight: 800; font-size: 1.4rem; margin: 0 0 8px; }
+.confirm-intro { margin: 0 0 14px; color: var(--gray); }
+.confirm-diff { display: grid; gap: 12px; margin-bottom: 20px; }
+.confirm-item { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.confirm-item b { display: block; color: var(--brown); margin-bottom: 4px; }
+.confirm-item ul { margin: 0; padding-left: 18px; color: var(--gray); }
+.confirm-item .old { text-decoration: line-through; opacity: .7; }
+.confirm-item .new { color: var(--green); font-weight: 700; }
+.confirm-actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.confirm-actions .btn { min-width: 160px; min-height: 48px; }
 
 .admin-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; box-shadow: 0 -4px 16px rgba(0, 0, 0, .1);

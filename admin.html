@@ -17,9 +17,11 @@
   <img src="img/logo.svg" alt="Root's" width="180" height="56">
   <h1>Panel de precios</h1>
   <form id="login-form" autocomplete="off">
+    <label for="user">Usuario</label>
+    <input id="user" type="text" autocomplete="username" required>
     <label for="pw">Contraseña</label>
     <input id="pw" type="password" autocomplete="current-password" required>
-    <p class="field-error" id="login-error" role="alert" hidden>Contraseña incorrecta.</p>
+    <p class="field-error" id="login-error" role="alert" hidden>Usuario o contraseña incorrectos.</p>
     <button class="btn" id="login-btn" type="submit">Entrar</button>
   </form>
   <p class="admin-hint"><a href="./">← Volver al catálogo</a></p>
@@ -43,6 +45,19 @@
   <div class="admin-bar">
     <span id="status" role="status" aria-live="polite"></span>
     <button class="btn" id="save" type="button" disabled>Guardar cambios</button>
+  </div>
+</div>
+
+<div id="confirm-modal" class="confirm-modal" hidden>
+  <div class="confirm-backdrop" data-confirm-cancel></div>
+  <div class="confirm-panel" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Confirmar cambios</h2>
+    <p class="confirm-intro">Vas a guardar estos cambios en el catálogo:</p>
+    <div id="confirm-diff" class="confirm-diff"></div>
+    <div class="confirm-actions">
+      <button type="button" class="btn outline" id="confirm-cancel" data-confirm-cancel>Cancelar</button>
+      <button type="button" class="btn" id="confirm-ok">Confirmar y guardar</button>
+    </div>
   </div>
 </div>
 
