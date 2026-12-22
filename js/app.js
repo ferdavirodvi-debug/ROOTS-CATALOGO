@@ -203,8 +203,19 @@
     saveCart(); updateCartUI();
   }
 
+  // Vercel Web Analytics: eventos personalizados (nunca debe romper el carrito).
+  function track(name, data) {
+    try { if (window.va) window.va('event', { name: name, data: data }); } catch (e) { /* sin analytics */ }
+  }
+
+  function productName(code) {
+    var p = state.products.filter(function (x) { return String(x.code) === String(code); })[0];
+    return p ? p.name : String(code);
+  }
+
   function addToCart(code, qty) {
     setQty(code, RootsCart.clampQty((state.cart[code] || 0) + qty));
+    track('Agregar al carrito', { producto: productName(code), cantidad: qty });
     var card = document.querySelector('.card[data-code="' + code + '"]');
     var btn = card && card.querySelector('.add');
     if (btn) {
@@ -318,6 +329,7 @@
     var rtn = $('#rtn').value.trim();
     store('set', RTN_KEY, rtn);
     var msg = RootsCart.buildMessage(info.lines, info.total, name, rtn);
+    track('Pedido enviado', { productos: info.lines.length, total: Math.round(info.total) });
     window.open(RootsCart.whatsappUrl(SITE_CONFIG.whatsapp, msg), '_blank', 'noopener');
   }
 
